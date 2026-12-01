@@ -1,5 +1,6 @@
 import { calcPrix } from "@/lib/cvc";
 export default function SynthesePage() {
+  const projects = (typeof window !== "undefined") ? (require("@/services/storage").storage.getProjects()) : [];
   const surface = 1000; const puissance = 50000;
   const chauf = calcPrix(surface, puissance, "chauffage");
   const froid = calcPrix(surface, puissance, "eau_glacee");

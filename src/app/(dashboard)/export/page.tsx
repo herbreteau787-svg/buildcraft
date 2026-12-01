@@ -3,8 +3,8 @@ import { jsPDF } from "jspdf";
 import * as XLSX from "xlsx";
 
 export default function ExportPage() {
-  const locaux = JSON.parse(typeof window !== "undefined" ? localStorage.getItem("cvc_locaux") || "[]" : "[]");
-  const troncons = JSON.parse(typeof window !== "undefined" ? localStorage.getItem("cvc_troncons") || "[]" : "[]");
+  const locaux = typeof window !== "undefined" ? (require("@/services/storage").storage.getLocaux()) : [];
+  const troncons = typeof window !== "undefined" ? JSON.parse(localStorage.getItem("cvc_troncons") || "[]") : [];
 
   const genPDF = () => {
     const doc = new jsPDF(); let y = 10;
