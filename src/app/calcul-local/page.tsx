@@ -2,14 +2,13 @@
 import { useState } from "react";
 import { dimPuissance, dimDebitVent, deperditionG } from "@/lib/cvc";
 import { storage } from "@/services/storage";
-
-type L = { id: number; nom: string; surface: number; hauteur: number; deltaT: number; type: string };
+import type { Local } from "@/types";
 
 export default function CalculLocalPage() {
-  const proj = typeof window !== "undefined" ? (require("@/services/storage").storage.getActiveProject()) : null;
-  const [locaux, setLocaux] = useState<L[]>(proj?.locaux?.length ? proj.locaux : [{ id: 1, nom: "Local 1", surface: 100, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
-  const [errors, setErrors] = useState<Record<number, string>>({});
-  const upd = (id: number, k: keyof L, v: string | number) => {
+  const proj = typeof window !== "undefined" ? storage.getActiveProject() : null;
+  const [locaux, setLocaux] = useState<Local[]>(proj?.locaux?.length ? proj.locaux : [{ id: "1", nom: "Local 1", surface: 100, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const upd = (id: string, k: keyof Local, v: string | number) => {
     const val = +v;
     if (k === "surface" && (isNaN(val) || val <= 0)) { setErrors(e => ({ ...e, [id]: "Surface invalide" })); return; }
     if (k === "hauteur" && (isNaN(val) || val <= 0)) { setErrors(e => ({ ...e, [id]: "Hauteur invalide" })); return; }
@@ -17,8 +16,8 @@ export default function CalculLocalPage() {
     setErrors(e => { const { [id]: _, ...rest } = e; return rest; });
     setLocaux(ls => ls.map(l => l.id === id ? { ...l, [k]: v } : l));
   };
-  const add = () => setLocaux(ls => [...ls, { id: Date.now(), nom: `Local ${ls.length + 1}`, surface: 50, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
-  const del = (id: number) => setLocaux(ls => ls.filter(l => l.id !== id));
+  const add = () => setLocaux(ls => [...ls, { id: String(Date.now()), nom: `Local ${ls.length + 1}`, surface: 50, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
+  const del = (id: string) => setLocaux(ls => ls.filter(l => l.id !== id));
   const totVol = locaux.reduce((s, l) => s + l.surface * l.hauteur, 0);
   const totDep = locaux.reduce((s, l) => s + deperditionG(0.8, l.surface * l.hauteur, l.deltaT), 0);
   const totPuiss = locaux.reduce((s, l) => s + dimPuissance(l.surface, l.type), 0);
