@@ -23,7 +23,11 @@ export default function CalculLocalPage() {
   const totDep = locaux.reduce((s, l) => s + deperditionG(0.8, l.surface * l.hauteur, l.deltaT), 0);
   const totPuiss = locaux.reduce((s, l) => s + dimPuissance(l.surface, l.type), 0);
   const totVent = locaux.reduce((s, l) => s + dimDebitVent(l.surface * l.hauteur, l.type), 0);
-  if (typeof window !== "undefined") storage.saveLocaux(locaux);
+  if (typeof window !== "undefined") {
+    const p = storage.getActiveProject();
+    if (p) { p.locaux = locaux; storage.saveProjects(storage.getProjects().map(x => x.id === p.id ? p : x)); }
+    storage.saveLocaux(locaux);
+  }
   return (
     <main className="p-6 space-y-4">
       <h1 className="text-2xl font-bold">Calcul par local</h1>
