@@ -6,7 +6,8 @@ import { storage } from "@/services/storage";
 type L = { id: number; nom: string; surface: number; hauteur: number; deltaT: number; type: string };
 
 export default function CalculLocalPage() {
-  const [locaux, setLocaux] = useState<L[]>([{ id: 1, nom: "Local 1", surface: 100, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
+  const proj = typeof window !== "undefined" ? (require("@/services/storage").storage.getActiveProject()) : null;
+  const [locaux, setLocaux] = useState<L[]>(proj?.locaux?.length ? proj.locaux : [{ id: 1, nom: "Local 1", surface: 100, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
   const [errors, setErrors] = useState<Record<number, string>>({});
   const upd = (id: number, k: keyof L, v: string | number) => {
     const val = +v;
