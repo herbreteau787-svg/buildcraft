@@ -1,24 +1,25 @@
+import Link from "next/link";
 export default function Home() {
+  const items = [
+    { href: "/projets", label: "Nouveau projet" },
+    { href: "/calcul", label: "Module CVC" },
+    { href: "/plomberie", label: "Module Plomberie" },
+    { href: "/electricite", label: "Module Électricité" },
+    { href: "/economie", label: "Module Économie" },
+    { href: "/export", label: "Exports PDF" },
+    { href: "/synthese", label: "Synthèse projet" },
+  ];
   return (
-    <main className="p-8 max-w-5xl mx-auto space-y-8">
-      <section className="text-center space-y-2">
-        <h1 className="text-4xl font-bold">BuildCraft</h1>
-        <p className="text-gray-500">Outils de calcul et dimensionnement pour le bâtiment</p>
-      </section>
-      <section className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {[
-          { t: "Calcul CVC", d: "Déperditions, charges, puissances" },
-          { t: "Plomberie", d: "Réseaux, DN, vitesses" },
-          { t: "Synthèse projet", d: "Récapitulatif global" },
-          { t: "Export PDF", d: "Note de calcul" },
-          { t: "Estimation coûts", d: "Ratios €/m², €/kW" },
-        ].map(x => (
-          <div key={x.t} className="border p-4 rounded">
-            <h2 className="font-semibold">{x.t}</h2>
-            <p className="text-sm text-gray-500">{x.d}</p>
-          </div>
+    <main className="p-6 max-w-5xl mx-auto space-y-6">
+      <h1 className="text-2xl font-bold">BuildCraft</h1>
+      <p className="text-gray-500">Dashboard applicatif</p>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {items.map(i => (
+          <Link key={i.href} href={i.href} className="border rounded p-4 hover:bg-gray-50">
+            <div className="font-semibold">{i.label}</div>
+          </Link>
         ))}
-      </section>
+      </div>
     </main>
   );
 }
