@@ -9,7 +9,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <div className="flex min-h-screen">
       <aside className="w-56 border-r p-4 space-y-2">
-        <h2 className="font-bold mb-4">CVC Master</h2>
+        <h2 className="font-bold mb-4">BuildCraft</h2>
         {items.map(i => <Link key={i.href} href={i.href} className="block p-2 rounded hover:bg-gray-100">{i.label}</Link>)}
       </aside>
       <section className="flex-1 p-6">{children}</section>
