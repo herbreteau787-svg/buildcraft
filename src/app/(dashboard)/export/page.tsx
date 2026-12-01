@@ -10,9 +10,9 @@ export default function ExportPage() {
     const doc = new jsPDF(); let y = 10;
     doc.text("Note de calcul CVC", 10, y); y += 8;
     doc.text("Locaux", 10, y); y += 5;
-    locaux.forEach((l: any) => { doc.text(`${l.nom}: S=${l.surface}m2, h=${l.hauteur}, orient=${l.orient}`, 10, y); y += 4; });
+    locaux.forEach((l: { nom: string; surface: number; hauteur: number; orient: string }) => { doc.text(`${l.nom}: S=${l.surface}m2, h=${l.hauteur}, orient=${l.orient}`, 10, y); y += 4; });
     y += 4; doc.text("Troncons", 10, y); y += 5;
-    troncons.forEach((t: any) => { const s = Math.PI*(t.d/1000)**2/4; doc.text(`${t.nom}: Q=${t.q}m3/s, DN=${t.d}, V=${(t.q/s).toFixed(2)}m/s`, 10, y); y += 4; });
+    troncons.forEach((t: { nom: string; q: number; d: number }) => { const s = Math.PI*(t.d/1000)**2/4; doc.text(`${t.nom}: Q=${t.q}m3/s, DN=${t.d}, V=${(t.q/s).toFixed(2)}m/s`, 10, y); y += 4; });
     doc.save("rapport-cvc.pdf");
   };
 

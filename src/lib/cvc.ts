@@ -46,8 +46,8 @@ export const RATIOS_PRIX = {
 };
 export const calcPrix = (surface: number, puissance: number, typeSysteme: keyof typeof RATIOS_PRIX) => {
   const r = RATIOS_PRIX[typeSysteme];
-  if (typeSysteme === "ventilation") return surface * 0 + puissance * (r as any).eur_m3h;
-  return surface * (r as any).eur_m2 + puissance * (r as any).eur_kW;
+  if (typeSysteme === "ventilation") return surface * 0 + puissance * (r as { eur_m3h: number }).eur_m3h;
+  return surface * (r as { eur_m2: number }).eur_m2 + puissance * (r as { eur_kW: number }).eur_kW;
 };
 export const SOLAIRE_MOIS: Record<string, number[]> = {
   N: [50,60,70,80,90,100,100,90,80,70,60,50],
