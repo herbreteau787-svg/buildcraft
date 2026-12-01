@@ -1,0 +1,2 @@
+export type Project = { id: string; nom: string; client: string; adresse: string; type: string; locaux: Local[] };
+export type Local = { id: string; nom: string; surface: number; hauteur: number; deltaT: number; type: string };
