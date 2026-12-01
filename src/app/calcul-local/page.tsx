@@ -6,7 +6,15 @@ type L = { id: number; nom: string; surface: number; hauteur: number; deltaT: nu
 
 export default function CalculLocalPage() {
   const [locaux, setLocaux] = useState<L[]>([{ id: 1, nom: "Local 1", surface: 100, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
-  const upd = (id: number, k: keyof L, v: string | number) => { if (k === "surface" && +v <= 0) return; if (k === "hauteur" && +v <= 0) return; setLocaux(ls => ls.map(l => l.id === id ? { ...l, [k]: v } : l)); };
+  const [errors, setErrors] = useState<Record<number, string>>({});
+  const upd = (id: number, k: keyof L, v: string | number) => {
+    const val = +v;
+    if (k === "surface" && (isNaN(val) || val <= 0)) { setErrors(e => ({ ...e, [id]: "Surface invalide" })); return; }
+    if (k === "hauteur" && (isNaN(val) || val <= 0)) { setErrors(e => ({ ...e, [id]: "Hauteur invalide" })); return; }
+    if (k === "deltaT" && (isNaN(val) || val < -20 || val > 50)) { setErrors(e => ({ ...e, [id]: "Température invalide" })); return; }
+    setErrors(e => { const { [id]: _, ...rest } = e; return rest; });
+    setLocaux(ls => ls.map(l => l.id === id ? { ...l, [k]: v } : l));
+  };
   const add = () => setLocaux(ls => [...ls, { id: Date.now(), nom: `Local ${ls.length + 1}`, surface: 50, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
   const del = (id: number) => setLocaux(ls => ls.filter(l => l.id !== id));
   const totVol = locaux.reduce((s, l) => s + l.surface * l.hauteur, 0);
@@ -25,6 +33,7 @@ export default function CalculLocalPage() {
           <label className="flex flex-col text-sm">ΔT<input type="number" value={l.deltaT} onChange={e => upd(l.id, "deltaT", +e.target.value)} className="border rounded p-1" /></label>
           <label className="flex flex-col text-sm">Type<select value={l.type} onChange={e => upd(l.id, "type", e.target.value)} className="border rounded p-1"><option>Bureau</option><option>Classe</option><option>Restauration</option></select></label>
           <button onClick={() => del(l.id)} className="bg-red-500 text-white rounded p-1">Suppr</button>
+          {errors[l.id] && <div className="col-span-6 text-sm text-red-600">{errors[l.id]}</div>}
           <div className="col-span-6 text-sm text-gray-600">Volume: {(l.surface * l.hauteur).toFixed(1)} m³ | Déperdition: {deperditionG(0.8, l.surface * l.hauteur, l.deltaT).toFixed(0)} W | Puissance: {dimPuissance(l.surface, l.type).toFixed(0)} W | Ventilation: {dimDebitVent(l.surface * l.hauteur, l.type).toFixed(0)} m³/h</div>
         </div>
       ))}
