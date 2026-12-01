@@ -13,8 +13,14 @@ Plateforme de calcul et dimensionnement pour le bâtiment.
 ## Technologies
 Next.js, React, TypeScript, TailwindCSS, Supabase (à venir)
 
-## Aperçu
-![Dashboard](./Images/Logo.webp)
+## Aperçu de l'application
+
+![Dashboard](./Images/dashboard.webp)
+![Calcul local](./Images/calcul-local.webp)
+![CVC](./Images/cvc.webp)
+![Plomberie](./Images/plomberie.webp)
+![Électricité](./Images/electricite.webp)
+![Export](./Images/export.webp)
 
 ## Roadmap
 - Authentification
