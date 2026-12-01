@@ -6,7 +6,7 @@ type L = { id: number; nom: string; surface: number; hauteur: number; deltaT: nu
 
 export default function CalculLocalPage() {
   const [locaux, setLocaux] = useState<L[]>([{ id: 1, nom: "Local 1", surface: 100, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
-  const upd = (id: number, k: keyof L, v: string | number) => setLocaux(ls => ls.map(l => l.id === id ? { ...l, [k]: v } : l));
+  const upd = (id: number, k: keyof L, v: string | number) => { if (k === "surface" && +v <= 0) return; if (k === "hauteur" && +v <= 0) return; setLocaux(ls => ls.map(l => l.id === id ? { ...l, [k]: v } : l)); };
   const add = () => setLocaux(ls => [...ls, { id: Date.now(), nom: `Local ${ls.length + 1}`, surface: 50, hauteur: 2.5, deltaT: 20, type: "Bureau" }]);
   const del = (id: number) => setLocaux(ls => ls.filter(l => l.id !== id));
   const totVol = locaux.reduce((s, l) => s + l.surface * l.hauteur, 0);
