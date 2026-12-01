@@ -8,6 +8,8 @@ export default function ExportPage() {
 
   const genPDF = () => {
     const doc = new jsPDF(); let y = 10;
+    doc.setFontSize(16); doc.text("BuildCraft", 10, y); y += 8;
+    doc.setFontSize(10); doc.text(`Date: ${new Date().toLocaleDateString()}`, 10, y); y += 8;
     doc.text("Note de calcul CVC", 10, y); y += 8;
     doc.text("Locaux", 10, y); y += 5;
     locaux.forEach((l: { nom: string; surface: number; hauteur: number; orient: string }) => { doc.text(`${l.nom}: S=${l.surface}m2, h=${l.hauteur}, orient=${l.orient}`, 10, y); y += 4; });
